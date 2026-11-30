@@ -96,7 +96,7 @@
           # virtualisation.docker.enable = true;
 
           programs.zsh.enable = true;
-          programs.librepods.enable = false;
+          programs.librepods.enable = true;
           programs.xilinx.enable = false;
           programs.makemkv.enable = true;
 

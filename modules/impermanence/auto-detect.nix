@@ -25,6 +25,10 @@
           ".config/openvr"
         ];
       };
+      librepods = {
+        # bluetooth pairing keys for the connected AirPods
+        directories = [ ".config/AirPodsTrayApp" ];
+      };
     };
   };
 }
