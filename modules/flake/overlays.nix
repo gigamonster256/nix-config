@@ -6,15 +6,32 @@
     # This one contains whatever you want to overlay
     # You can change versions, add patches, set compilation flags, anything really.
     # https://nixos.wiki/wiki/Overlays
-    modifications = _final: prev: {
-      # hyprlock gives up on fingerprint auth for the rest of the lock screen
-      # when fprintd has no device yet, which happens when resuming from
-      # hibernate before the reader is re-enumerated. The patch makes it retry
-      # for a few seconds instead. Drop it once the fix is upstream.
-      hyprlock = prev.hyprlock.overrideAttrs (prevAttrs: {
-        patches = (prevAttrs.patches or [ ]) ++ [ ../../pkgs/hyprlock-fprint-resume.patch ];
-      });
-    };
+    modifications =
+      _final: prev:
+      {
+        # hyprlock gives up on fingerprint auth for the rest of the lock screen
+        # when fprintd has no device yet, which happens when resuming from
+        # hibernate before the reader is re-enumerated. The patch makes it retry
+        # for a few seconds instead. Drop it once the fix is upstream.
+        hyprlock = prev.hyprlock.overrideAttrs (prevAttrs: {
+          patches = (prevAttrs.patches or [ ]) ++ [ ../../pkgs/hyprlock-fprint-resume.patch ];
+        });
+      }
+      // prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+        # Stylix sets QT_STYLE_OVERRIDE=kvantum (a QtWidgets QStyle name), but
+        # librepods uses Qt Quick Controls, which treats the same variable as a
+        # QML style module name. There is no "kvantum" QML module, so Main.qml
+        # fails to load and librepods then segfaults dereferencing the missing
+        # root object. Strip it in the Qt wrapper so every launch path is fixed.
+        # https://github.com/librepods-org/librepods/issues/753
+        # TODO: patch upstream
+        librepods = prev.librepods.overrideAttrs (prevAttrs: {
+          qtWrapperArgs = (prevAttrs.qtWrapperArgs or [ ]) ++ [
+            "--unset"
+            "QT_STYLE_OVERRIDE"
+          ];
+        });
+      };
 
     # # induced by https://github.com/NixOS/nixpkgs/pull/385341 and backports to 24.11
     # # using the --unpack hash
