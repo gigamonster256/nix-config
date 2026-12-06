@@ -20,6 +20,9 @@
           package = pkgs.bibata-cursors;
           size = 24;
         };
+
+        # TODO: remove when 27.05 support is official
+        enableReleaseChecks = false;
       };
     };
 
