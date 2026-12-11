@@ -59,13 +59,13 @@
       withPgo ? true,
     }:
     let
-      version = "596";
+      version = "650";
 
       src = fetchFromGitHub {
         owner = "zortos293";
         repo = "Lichii";
         tag = "build-${version}";
-        hash = "sha256-QOZRvckf/h8FeRbLEcs6yvAXPYpF317+L2XvnnTAGYA=";
+        hash = "sha256-EvLkLZzHutxA2Pq+uKWa3fRj/Edo5K5CF2b1x8/gV30=";
       };
 
       zbicSrc = fetchFromGitHub {
