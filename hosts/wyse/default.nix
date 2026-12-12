@@ -22,8 +22,11 @@
       # less nixos configuration versions to keep around vs default 20
       boot.loader.systemd-boot.configurationLimit = 7;
 
-      # lets try some auto gc
       nix.gc.automatic = true;
+      nix.gc.options = "--delete-older-than 7d";
+      nix.settings.auto-optimise-store = true;
+
+      services.journald.settings.Journal.SystemMaxUse = "500M";
 
       services.openssh.enable = true;
       users.users.root.openssh.authorizedKeys.keys = flake.config.meta.owner.sshKeys;
