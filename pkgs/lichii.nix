@@ -59,7 +59,7 @@
       withPgo ? true,
     }:
     let
-      version = "650";
+      version = "build-650";
 
       src = fetchFromGitHub {
         owner = "zortos293";
