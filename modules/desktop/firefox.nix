@@ -10,6 +10,15 @@
       programs.firefox = {
         configPath = "${config.xdg.configHome}/mozilla/firefox";
         profiles.default = {
+          settings = {
+            # DNS over HTTPS bypasses systemd-resolved and breaks split-horizon
+            # zones (*.nortonweb.org, *.penguin). Use the system resolver.
+            "network.trr.mode" = 5;
+            "doh-rollout.disable-heuristics" = true;
+            # Keep these local even if DoH is re-enabled later.
+            "network.trr.excluded-domains" = "nortonweb.org,penguin";
+          };
+
           search = {
             engines =
               let
