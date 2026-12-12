@@ -12,11 +12,13 @@
       # TODO: moduleify
       # not using selfhosted CA/ACME since root certs on kobo are embedded and
       # adding my own root seems hard so just let traefik handle it
-      services.calibre-web.enable = true;
-      services.calibre-web.package = pkgs.calibre-web.overridePythonAttrs (prev: {
-        # see nixpkgs drv for more optional deps
-        dependencies = prev.dependencies ++ prev.optional-dependencies.kobo;
-      });
+      # FIXME: temporarily disabled; the kobo extras pull in flask-wtf, which
+      # current nixpkgs marks as broken.
+      services.calibre-web.enable = false;
+      # services.calibre-web.package = pkgs.calibre-web.overridePythonAttrs (prev: {
+      #   # see nixpkgs drv for more optional deps
+      #   dependencies = prev.dependencies ++ prev.optional-dependencies.kobo;
+      # });
       services.calibre-web.options.calibreLibrary = "/var/lib/calibre-web/library";
       services.calibre-web.options.enableKepubify = true;
       # docker stack (traefik) is ipv4 only and listening on :: only listens on ipv6 for clibre-web
