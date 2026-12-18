@@ -67,6 +67,8 @@
           # OpenCode 2 ignores (it reads cli.json instead). Re-enable once the
           # target targets OpenCode 2.
           opencode.enable = false;
+          # settings conflict
+          river.enable = false;
         };
         icons =
           let
