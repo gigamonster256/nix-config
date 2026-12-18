@@ -6,6 +6,7 @@
         enable = lib.mkDefault true;
         drivers = [
           pkgs.cups-brother-hll2315dw
+          pkgs.brgenml1cupswrapper
         ];
       };
       # CUPS D-Bus calls to fprintd cause 30 second hangs in the web UI
@@ -20,6 +21,15 @@
             # lpinfo -m
             model = "brother-HLL2315DW-cups-en.ppd";
             # lpoptions -p <name> -l
+            ppdOptions = {
+              PageSize = "Letter";
+            };
+          }
+          {
+            name = "Brother_HL-5370DW";
+            deviceUri = "lpd://192.168.1.112/binary_p1";
+            location = "Downstairs Closet Office";
+            model = "brother-BrGenML1-cups-en.ppd";
             ppdOptions = {
               PageSize = "Letter";
             };
