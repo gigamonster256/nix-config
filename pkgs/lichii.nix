@@ -55,7 +55,6 @@
       xbyak,
       xxhash,
       zlib,
-      zstd,
       withPgo ? true,
     }:
     let
@@ -83,6 +82,16 @@
       };
 
       xzSrc = srcOnly xz;
+
+      # nxformat's prebuilt static_nozstd library still references the
+      # deprecated ZSTD_copyCCtx/ZSTD_copyDCtx entry points, which zstd 1.6.0
+      # removed. Upstream pins zstd before 1.6, so keep using 1.5.7 here.
+      zstdSrc = fetchFromGitHub {
+        owner = "facebook";
+        repo = "zstd";
+        tag = "v1.5.7";
+        hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
+      };
 
       # Upstream's own tzdb archive (matches the cpmfile pin). The one shipped
       # by nixpkgs' eden package has a larger binaryList.txt that exceeds the
@@ -176,7 +185,7 @@
 
         # These are always built from source upstream, so point CPM at the
         # sources we already fetched instead of letting it hit the network.
-        (lib.cmakeFeature "zstd_CUSTOM_DIR" "${zstd.src}")
+        (lib.cmakeFeature "zstd_CUSTOM_DIR" "${zstdSrc}")
         (lib.cmakeBool "zbic_FORCE_BUNDLED" true)
         (lib.cmakeFeature "zbic_CUSTOM_DIR" "${zbicSrc}")
         (lib.cmakeBool "xxhash_FORCE_BUNDLED" true)
