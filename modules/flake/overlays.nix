@@ -7,8 +7,24 @@
     # You can change versions, add patches, set compilation flags, anything really.
     # https://nixos.wiki/wiki/Overlays
     modifications =
-      _final: prev:
+      final: prev:
+      let
+        # https://github.com/NixOS/nixpkgs/pull/607909
+        # includes extensive security fixes
+        # TODO: remove when the PR is merged
+        triliumVersion = "0.109.0";
+      in
       {
+        trilium-desktop =
+          assert prev.lib.versionAtLeast triliumVersion prev.trilium-desktop.version;
+          prev.trilium-desktop.overrideAttrs (_prevAttrs: {
+            version = triliumVersion;
+            src = final.fetchurl {
+              url = "https://github.com/TriliumNext/Trilium/releases/download/v${triliumVersion}/TriliumNotes-v${triliumVersion}-linux-x64.zip";
+              hash = "sha256-U7F0IHhGED+lciqgJD6vZO0JHOt2IIsh29o5khNLkJI=";
+            };
+          });
+
         # hyprlock gives up on fingerprint auth for the rest of the lock screen
         # when fprintd has no device yet, which happens when resuming from
         # hibernate before the reader is re-enumerated. The patch makes it retry
