@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.dev = {
-    programs.devenv.enable = true;
+    programs.devenv.enable = false;
   };
 
   persistence.programs.homeManager = {
