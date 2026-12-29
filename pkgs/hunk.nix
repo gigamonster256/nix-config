@@ -10,11 +10,11 @@
     }:
     stdenv.mkDerivation (finalAttrs: {
       pname = "hunk";
-      version = "0.26.0";
+      version = "0.27.0";
 
       src = fetchurl {
         url = "https://github.com/modem-dev/hunk/releases/download/v${finalAttrs.version}/hunkdiff-linux-x64.tar.gz";
-        hash = "sha256-PtmrS1rX+m8poNSSVrYCaWjtVPt1biJO19w5LOGsUsA=";
+        hash = "sha256-I/7HKjJgrwwBiuMczNtCz7KQj9H4qyCzwDaVS6q8aqw=";
       };
 
       nativeBuildInputs = [
