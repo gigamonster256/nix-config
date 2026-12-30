@@ -9,16 +9,16 @@
     }:
     rustPlatform.buildRustPackage (finalAttrs: {
       pname = "agari";
-      version = "0.27.0";
+      version = "0.28.0";
 
       src = fetchFromGitHub {
         owner = "agari-industries";
         repo = "agari";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-rsnGwlkHhBDUlGWGDFGyl++pfSYknygcbLZlRcRjYM0=";
+        hash = "sha256-7QdLNDKj5W983hV+RfJoVxo/7fXw4Ic/Ilw1rjc/nEc=";
       };
 
-      cargoHash = "sha256-TGsKgTbCkJDme9ZQHaQiMQFR3kVf4kSccQ4FaxjYX2I=";
+      cargoHash = "sha256-Nbd6DAOd7HezoAOBTQfA7Kt5lDWj/fznmLpoM1odj6M=";
 
       buildAndTestSubdir = "crates/agari-core";
 
