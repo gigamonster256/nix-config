@@ -25,13 +25,6 @@
             };
           });
 
-        # hyprlock gives up on fingerprint auth for the rest of the lock screen
-        # when fprintd has no device yet, which happens when resuming from
-        # hibernate before the reader is re-enumerated. The patch makes it retry
-        # for a few seconds instead. Drop it once the fix is upstream.
-        hyprlock = prev.hyprlock.overrideAttrs (prevAttrs: {
-          patches = (prevAttrs.patches or [ ]) ++ [ ../../pkgs/hyprlock-fprint-resume.patch ];
-        });
       }
       // prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
         # Stylix sets QT_STYLE_OVERRIDE=kvantum (a QtWidgets QStyle name), but
