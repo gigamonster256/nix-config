@@ -15,7 +15,7 @@
     in
     rustPlatform.buildRustPackage (finalAttrs: {
       pname = "nxformat";
-      version = "1.0.4";
+      version = "V1.0.4";
 
       src = fetchFromGitHub {
         owner = "fab918";
